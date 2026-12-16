@@ -19,7 +19,7 @@ export default function Work() {
     <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {t.brands.items.map((b, i) => <Card key={i} b={b} label={t.brands.placeholderImage} />)}
       <div className="flex flex-col justify-center border border-line bg-paper p-6"><h3 className="text-lg font-medium">{t.brands.moreTitle}</h3><p className="mt-2 text-sm text-mute">{t.brands.moreBody}</p>
-        <a href="#partner" onClick={e => { e.preventDefault(); goTo('partner') }} className="mt-4 text-sm font-semibold underline">{t.brands.moreCta}</a></div>
+        <a href="#partner" onClick={e => { e.preventDefault(); goTo('partner') }} className="mt-4 text-sm font-semibold text-ink underline decoration-crimson decoration-2 underline-offset-4 transition-colors hover:text-crimson">{t.brands.moreCta}</a></div>
     </div>
   )
 }

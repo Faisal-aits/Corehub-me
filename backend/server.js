@@ -13,7 +13,8 @@ app.use(cors());
 app.use(express.json());
 
 const BRAND_NAME = 'CoreHub ME';
-const BRAND_ACCENT = '#1a1a1a';
+const BRAND_ACCENT = '#080808';
+const BRAND_CRIMSON = '#d41514';
 
 const esc = (value) =>
   String(value ?? '').replace(/[&<>"]/g, (c) => ({
@@ -25,12 +26,18 @@ const esc = (value) =>
 
 let msalClient = null;
 
+const isPlaceholder = (v) => !v || /^your_/i.test(String(v).trim());
+
 function getMsalClient() {
   if (msalClient) return msalClient;
 
   const { MICROSOFT_CLIENT_ID, MICROSOFT_TENANT_ID, MICROSOFT_CLIENT_SECRET } = process.env;
-  if (!MICROSOFT_CLIENT_ID || !MICROSOFT_TENANT_ID || !MICROSOFT_CLIENT_SECRET) {
-    throw new Error('Missing Microsoft Azure credentials in environment variables');
+  if (
+    isPlaceholder(MICROSOFT_CLIENT_ID) ||
+    isPlaceholder(MICROSOFT_TENANT_ID) ||
+    isPlaceholder(MICROSOFT_CLIENT_SECRET)
+  ) {
+    throw new Error('Microsoft Azure credentials (MICROSOFT_CLIENT_ID, MICROSOFT_TENANT_ID, MICROSOFT_CLIENT_SECRET) are missing or still set to placeholder values in .env');
   }
 
   msalClient = new ConfidentialClientApplication({
@@ -76,18 +83,18 @@ function buildEmailHtml(fields, submittedAt) {
     .map(
       ([label, val]) => `
         <tr>
-          <td style="padding:10px 12px;border:1px solid #d9d9d4;background:#f3f3f1;font-weight:600;color:#1a1a1a;width:160px;vertical-align:top;">${esc(label)}</td>
-          <td style="padding:10px 12px;border:1px solid #d9d9d4;color:#1a1a1a;white-space:pre-wrap;">${esc(val)}</td>
+          <td style="padding:10px 12px;border:1px solid #cdcbca;background:#e8e7e6;font-weight:600;color:#080808;width:160px;vertical-align:top;">${esc(label)}</td>
+          <td style="padding:10px 12px;border:1px solid #cdcbca;color:#080808;white-space:pre-wrap;">${esc(val)}</td>
         </tr>`
     )
     .join('');
 
   return `
-    <div style="font-family:Inter,Arial,sans-serif;max-width:640px;margin:0 auto;color:#1a1a1a;">
-      <div style="background:${BRAND_ACCENT};color:#f3f3f1;padding:20px 24px;">
-        <h2 style="margin:0;font-size:20px;font-weight:600;letter-spacing:0.04em;">${BRAND_NAME} — New Website Enquiry</h2>
+    <div style="font-family:Inter,Arial,sans-serif;max-width:640px;margin:0 auto;color:#080808;">
+      <div style="background:${BRAND_ACCENT};border-bottom:3px solid ${BRAND_CRIMSON};color:#cdcbca;padding:20px 24px;">
+        <h2 style="margin:0;font-size:20px;font-weight:600;letter-spacing:0.04em;color:#ffffff;">${BRAND_NAME} — New Website Enquiry</h2>
       </div>
-      <div style="padding:24px;border:1px solid #d9d9d4;border-top:none;background:#ffffff;">
+      <div style="padding:24px;border:1px solid #cdcbca;border-top:none;background:#ffffff;">
         <table style="width:100%;border-collapse:collapse;font-size:14px;">
           ${rows}
         </table>
@@ -167,7 +174,7 @@ app.post(['/api/contact', '/contact'], async (req, res) => {
       saveToSentItems: true,
     };
 
-    await client.api(`/users/${senderEmail}/sendMail`).post(mailPayload);
+    await client.api(`/users/${encodeURIComponent(senderEmail)}/sendMail`).post(mailPayload);
 
     // Step B: Append Row to OneDrive Excel Sheet
     const excelUserId = process.env.MICROSOFT_EXCEL_USER_ID;
@@ -175,15 +182,17 @@ app.post(['/api/contact', '/contact'], async (req, res) => {
 
     if (excelUserId && excelFilePath) {
       try {
+        const cleanPath = String(excelFilePath).replace(/^\/+/, '');
+        const encodedPath = cleanPath.split('/').map(encodeURIComponent).join('/');
         const fileInfo = await client
-          .api(`/users/${excelUserId}/drive/root:/${excelFilePath}`)
+          .api(`/users/${encodeURIComponent(excelUserId)}/drive/root:/${encodedPath}`)
           .get();
 
         const driveId = fileInfo.parentReference.driveId;
         const fileId = fileInfo.id;
 
         await client
-          .api(`/drives/${driveId}/items/${fileId}/workbook/tables/Table1/rows/add`)
+          .api(`/drives/${encodeURIComponent(driveId)}/items/${encodeURIComponent(fileId)}/workbook/tables/Table1/rows/add`)
           .post({
             values: [[
               String(name).trim(),
@@ -204,8 +213,11 @@ app.post(['/api/contact', '/contact'], async (req, res) => {
 
     return res.status(200).json({ success: 'Message sent successfully' });
   } catch (error) {
-    console.error('Contact submission failed:', error);
-    return res.status(500).json({ error: 'Failed to send message' });
+    console.error('Contact submission failed:', error?.message || error);
+    return res.status(500).json({
+      error: 'Failed to send message',
+      detail: error?.message || 'Unknown server error',
+    });
   }
 });
 

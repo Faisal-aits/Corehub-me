@@ -4,8 +4,8 @@ import axios from 'axios'
 import { MessageCircle } from 'lucide-react'
 import { contact } from '../content'
 import { useLang } from '../i18n'
-const F = ({ label, err, errText, children }) => <label className="block text-sm"><span className="mb-1.5 block text-mute">{label}</span>{children}{err && <span className="mt-1 block text-xs text-red-700">{errText}</span>}</label>
-const inp = 'w-full border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-ink'
+const F = ({ label, err, errText, children }) => <label className="block text-sm"><span className="mb-1.5 block text-mute">{label}</span>{children}{err && <span className="mt-1 block text-xs text-crimson">{errText}</span>}</label>
+const inp = 'w-full border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-crimson'
 export default function Contact() {
   const { t } = useLang()
   const c = t.contactSection
@@ -17,7 +17,8 @@ export default function Contact() {
       await axios.post(apiUrl, { ...d, audience: who === 'brand' ? 'Brand / manufacturer' : 'Sourcing for a project' })
       setStatus('sent')
       reset()
-    } catch {
+    } catch (err) {
+      console.error('Contact form error:', err?.response?.data || err?.message || err)
       setStatus('error')
     }
   }
@@ -37,9 +38,9 @@ export default function Contact() {
           <F label={c.fields.country}><input className={inp} {...register('country')} /></F>
           <F label={c.fields.enquiryType}><select className={inp} {...register('enquiryType')}><option value="">{c.fields.selectPlaceholder}</option>{(who === 'brand' ? c.brandOptions : c.projectOptions).map(o => <option key={o}>{o}</option>)}</select></F></div>
         <div className="mt-5"><F label={c.fields.message} err={errors.message} errText={c.fields.required}><textarea rows={5} className={inp} {...register('message', { required: true })} /></F></div>
-        <button disabled={isSubmitting} className="btn btn-dark mt-6">{isSubmitting ? c.submitting : c.submit}</button>
+        <button disabled={isSubmitting} className="btn btn-crimson mt-6">{isSubmitting ? c.submitting : c.submit}</button>
         {status === 'sent' && <p role="status" className="mt-4 text-sm">{c.sent}</p>}
-        {status === 'error' && <p role="alert" className="mt-4 text-sm text-red-700">{c.error}</p>}
+        {status === 'error' && <p role="alert" className="mt-4 text-sm text-crimson">{c.error}</p>}
       </form>
     </div></section>
   )
