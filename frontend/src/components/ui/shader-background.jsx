@@ -7,10 +7,10 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h
 void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.);
 float a=n(q*1.6+vec2(t*.04,t*.02)),b=n(q*2.4-vec2(t*.03,0.)+a);
 float g=smoothstep(.15,.9,1.-length((uv-vec2(.72,.78+.04*sin(t*.2)))*vec2(1.,.9)))*(.55+.45*b);
-vec3 obsidian=vec3(.031,.031,.031);
-vec3 crimson=vec3(.42,.045,.045);
-vec3 silver=vec3(.18,.178,.176);
-vec3 col=mix(obsidian,mix(crimson,silver,.28),g*.82)+.018*b;
+vec3 obsidian=vec3(.063,.051,.051);
+vec3 burgundy=vec3(.251,.078,.090);
+vec3 gold=vec3(.194,.161,.117);
+vec3 col=mix(obsidian,mix(burgundy,gold,.22),g*.85)+.014*b;
 gl_FragColor=vec4(col,1.);}`
 export default function ShaderBackground() {
   const ref = useRef(null)

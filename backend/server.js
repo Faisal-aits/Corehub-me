@@ -13,8 +13,8 @@ app.use(cors());
 app.use(express.json());
 
 const BRAND_NAME = 'CoreHub ME';
-const BRAND_ACCENT = '#080808';
-const BRAND_CRIMSON = '#d41514';
+const BRAND_ACCENT = '#100D0D';
+const BRAND_GOLD = '#C6A477';
 
 const esc = (value) =>
   String(value ?? '').replace(/[&<>"]/g, (c) => ({
@@ -83,18 +83,18 @@ function buildEmailHtml(fields, submittedAt) {
     .map(
       ([label, val]) => `
         <tr>
-          <td style="padding:10px 12px;border:1px solid #cdcbca;background:#e8e7e6;font-weight:600;color:#080808;width:160px;vertical-align:top;">${esc(label)}</td>
-          <td style="padding:10px 12px;border:1px solid #cdcbca;color:#080808;white-space:pre-wrap;">${esc(val)}</td>
+          <td style="padding:10px 12px;border:1px solid #D6CFC7;background:#EDE9E3;font-weight:600;color:#100D0D;width:160px;vertical-align:top;">${esc(label)}</td>
+          <td style="padding:10px 12px;border:1px solid #D6CFC7;color:#100D0D;white-space:pre-wrap;">${esc(val)}</td>
         </tr>`
     )
     .join('');
 
   return `
-    <div style="font-family:Inter,Arial,sans-serif;max-width:640px;margin:0 auto;color:#080808;">
-      <div style="background:${BRAND_ACCENT};border-bottom:3px solid ${BRAND_CRIMSON};color:#cdcbca;padding:20px 24px;">
-        <h2 style="margin:0;font-size:20px;font-weight:600;letter-spacing:0.04em;color:#ffffff;">${BRAND_NAME} — New Website Enquiry</h2>
+    <div style="font-family:Inter,Arial,sans-serif;max-width:640px;margin:0 auto;color:#100D0D;">
+      <div style="background:${BRAND_ACCENT};border-bottom:3px solid ${BRAND_GOLD};color:#B8B1AD;padding:20px 24px;">
+        <h2 style="margin:0;font-size:20px;font-weight:600;letter-spacing:0.04em;color:#F5F1EB;">${BRAND_NAME} — New Website Enquiry</h2>
       </div>
-      <div style="padding:24px;border:1px solid #cdcbca;border-top:none;background:#ffffff;">
+      <div style="padding:24px;border:1px solid #D6CFC7;border-top:none;background:#ffffff;">
         <table style="width:100%;border-collapse:collapse;font-size:14px;">
           ${rows}
         </table>

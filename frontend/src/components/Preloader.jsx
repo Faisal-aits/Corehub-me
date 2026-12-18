@@ -17,7 +17,7 @@ export default function Preloader({ onDone }) {
           initial={{ opacity: 0, letterSpacing: '0.45em' }}
           animate={{ opacity: 1, letterSpacing: '0.2em' }}
           transition={{ duration: 1.2 }}
-          className="font-display text-4xl font-semibold text-white md:text-6xl"
+          className="font-display text-4xl font-semibold text-ivory md:text-6xl"
         >
           COREHUB <span className="font-normal text-crimson">ME</span>
         </motion.div>
@@ -25,9 +25,9 @@ export default function Preloader({ onDone }) {
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 1.6, ease: 'easeInOut' }}
-          className={`mx-auto mt-5 h-px w-40 bg-crimson ${isAr ? 'origin-right' : 'origin-left'}`}
+          className={`mx-auto mt-5 h-px w-40 bg-gold ${isAr ? 'origin-right' : 'origin-left'}`}
         />
-        <p className="mt-4 text-xs text-paper/75">{t.preloader.subtitle}</p>
+        <p className="mt-4 text-xs text-paper">{t.preloader.subtitle}</p>
       </div>
     </motion.div>
   )

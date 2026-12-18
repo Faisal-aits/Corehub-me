@@ -5,6 +5,7 @@ import Lenis from 'lenis'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Preloader from './components/Preloader'
+import ShaderBackground from './components/ui/shader-background'
 import { trackPage } from './utils/analytics'
 import { isAuditBot } from './utils/audit'
 import Home from './pages/Home'
@@ -27,6 +28,7 @@ export default function App() {
   return (
     <>
       <AnimatePresence>{loading && <Preloader key="pre" onDone={done} />}</AnimatePresence>
+      <ShaderBackground />
       <Navbar />
       <main>
         <Routes>

@@ -39,6 +39,8 @@ export const copy = {
       secondaryCta: 'Explore Our Brands',
       imageAlt:
         'Warm architectural hospitality interior with arched colonnade, custom furniture and ambient lighting',
+      middleEastAlt:
+        'Riyadh skyline at dusk featuring Kingdom Centre and Al Faisaliah Tower in the Middle East',
     },
     about: {
       imageTitle: 'IMAGE',
@@ -95,6 +97,26 @@ export const copy = {
       moreBody:
         'Our portfolio is growing. Are you a manufacturer looking for regional representation?',
       moreCta: 'Partner With Us',
+      showcase: [
+        ['Architectural Lighting', 'Europe · Luminaires'],
+        ['Designer Seating', 'Italy · Lounge & Sofa'],
+        ['Natural Surfaces', 'Spain · Stone & Timber'],
+        ['Hospitality Lounges', 'GCC · Turnkey Interiors'],
+        ['Brass Luminaires', 'France · Chandeliers'],
+        ['Custom Joinery', 'Europe · Millwork'],
+        ['Acoustic Systems', 'Nordics · Spatial Panels'],
+        ['Outdoor Living', 'Germany · Shade & Patio'],
+        ['Sculptural Tables', 'Italy · Marble & Metal'],
+        ['Smart Controls', 'Europe · Scene Lighting'],
+        ['Wall Coverings', 'Belgium · Artisanal Textures'],
+        ['Boutique Carpets', 'UK · Handwoven Rugs'],
+        ['Facade Lighting', 'Germany · Exterior LED'],
+        ['Bathroom Ware', 'Switzerland · Brassware'],
+        ['Bespoke Glass', 'Czechia · Handblown'],
+        ['Contract Furniture', 'Spain · Hospitality'],
+        ['Gallery Showrooms', 'GCC · Brand Displays'],
+        ['Interior Hardware', 'Italy · Architectural'],
+      ],
     },
     markets: {
       title: 'Saudi Arabia and the UAE first, the wider GCC next',
@@ -102,10 +124,30 @@ export const copy = {
         'Our initial focus is the region’s two largest design and development markets, with further regional expansion planned.',
       cityImage: 'CITY IMAGE',
       items: [
-        ['Riyadh', 'Saudi Arabia', 'Riyadh skyline'],
-        ['Jeddah', 'Saudi Arabia', 'Jeddah waterfront'],
-        ['Dubai', 'United Arab Emirates', 'Dubai skyline'],
-        ['Abu Dhabi', 'United Arab Emirates', 'Abu Dhabi skyline'],
+        [
+          'Riyadh',
+          'Saudi Arabia',
+          'Riyadh skyline',
+          'Vision 2030 developments, hospitality destinations, and commercial landmarks driving demand for architectural and interior specification.',
+        ],
+        [
+          'Jeddah',
+          'Saudi Arabia',
+          'Jeddah waterfront',
+          'Red Sea coastal resorts, luxury residential towers, and lifestyle projects seeking curated international brands.',
+        ],
+        [
+          'Dubai',
+          'United Arab Emirates',
+          'Dubai skyline',
+          'Regional architecture and design hub connecting international manufacturers with leading consultants, developers, and hospitality groups.',
+        ],
+        [
+          'Abu Dhabi',
+          'United Arab Emirates',
+          'Abu Dhabi skyline',
+          'Cultural districts, landmark civic developments, and premium hospitality projects requiring dedicated technical and commercial support.',
+        ],
       ],
       workWith: 'We work with:',
       audiences: [
@@ -263,6 +305,8 @@ export const copy = {
       secondaryCta: 'استكشف علاماتنا',
       imageAlt:
         'تصميم داخلي معماري دافئ لردهة ضيافة بأقواس معمارية وأثاث مصمم وإضاءة محيطية',
+      middleEastAlt:
+        'أفق مدينة الرياض عند الغسق ويظهر فيه برج المملكة وبرج الفيصلية في الشرق الأوسط',
     },
     about: {
       imageTitle: 'صورة',
@@ -318,6 +362,26 @@ export const copy = {
       moreTitle: 'المزيد من العلامات قريباً',
       moreBody: 'محفظتنا في نمو مستمر. هل أنتم جهة مصنّعة تبحث عن تمثيل إقليمي؟',
       moreCta: 'كن شريكاً معنا',
+      showcase: [
+        ['الإضاءة المعمارية', 'أوروبا · وحدات الإضاءة'],
+        ['المقاعد المصممة', 'إيطاليا · الأثاث الفاخر'],
+        ['الأسطح الطبيعية', 'إسبانيا · الحجر والخشب'],
+        ['ردهات الضيافة', 'الخليج · مشاريع الفنادق'],
+        ['الإضاءة النحاسية', 'فرنسا · الثريات'],
+        ['النجارة المخصصة', 'أوروبا · الأعمال الخشبية'],
+        ['الأنظمة الصوتية', 'الشمال الأوروبي · الألواح'],
+        ['المساحات الخارجية', 'ألمانيا · التظليل والجلسات'],
+        ['الطاولات المنحوتة', 'إيطاليا · الرخام والمعدن'],
+        ['التحكم الذكي', 'أوروبا · أنظمة الإضاءة'],
+        ['تغطية الجدران', 'بلجيكا · خامات فنية'],
+        ['السجاد الفاخر', 'بريطانيا · نسيج يدوي'],
+        ['إضاءة الواجهات', 'ألمانيا · الإضاءة الخارجية'],
+        ['تجهيزات الحمامات', 'سويسرا · الإكسسوارات'],
+        ['الزجاج الفني', 'التشيك · تشكيل يدوي'],
+        ['أثاث المشاريع', 'إسبانيا · قطاع الضيافة'],
+        ['صالات العرض', 'الخليج · واجهات العلامات'],
+        ['الإكسسوارات المعدنية', 'إيطاليا · تفاصيل معمارية'],
+      ],
     },
     markets: {
       title: 'السعودية والإمارات أولاً، ثم باقي دول الخليج',
@@ -325,10 +389,30 @@ export const copy = {
         'ينصبّ تركيزنا الأولي على أكبر سوقين للتصميم والتطوير العقاري في المنطقة، مع خطط للتوسع الإقليمي المستمر.',
       cityImage: 'صورة المدينة',
       items: [
-        ['الرياض', 'المملكة العربية السعودية', 'أفق الرياض'],
-        ['جدة', 'المملكة العربية السعودية', 'واجهة جدة البحرية'],
-        ['دبي', 'الإمارات العربية المتحدة', 'أفق دبي'],
-        ['أبوظبي', 'الإمارات العربية المتحدة', 'أفق أبوظبي'],
+        [
+          'الرياض',
+          'المملكة العربية السعودية',
+          'أفق الرياض',
+          'مشاريع رؤية 2030 الكبرى ووجهات الضيافة والمعالم التجارية التي تقود الطلب على المواصفات المعمارية والداخلية الفاخرة.',
+        ],
+        [
+          'جدة',
+          'المملكة العربية السعودية',
+          'واجهة جدة البحرية',
+          'المنتجعات الساحلية على البحر الأحمر والأبراج السكنية الفاخرة ومشاريع أسلوب الحياة الباحثة عن علامات عالمية منتقاة.',
+        ],
+        [
+          'دبي',
+          'الإمارات العربية المتحدة',
+          'أفق دبي',
+          'مركز إقليمي للعمارة والتصميم يربط المصنّعين العالميين بكبار الاستشاريين والمطورين ومجموعات الضيافة.',
+        ],
+        [
+          'أبوظبي',
+          'الإمارات العربية المتحدة',
+          'أفق أبوظبي',
+          'المناطق الثقافية والمشاريع التطويرية الكبرى ومشاريع الضيافة الراقية التي تتطلب دعماً فنياً وتجارياً متخصصاً.',
+        ],
       ],
       workWith: 'نعمل مع:',
       audiences: [
