@@ -25,7 +25,7 @@ function BrandLogo({ index }) {
     <g key="4"><path d="M16 5v5M9 10h14l-2 9H11l-2-9zM13 24h6" /></g>,
   ]
   return (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-[2.2vmin] w-[2.2vmin] text-gold">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-[2.2vmin] w-[2.2vmin] text-white">
       {shapes[index % shapes.length]}
     </svg>
   )
@@ -106,23 +106,23 @@ export default function Work() {
       <div className="wrap pb-20">
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.slice(0, 4).map(([title, subtitle], i) => (
-            <article key={title} className="border border-line bg-white">
+            <article key={title} className="border border-black/15 bg-white">
               <div className="relative aspect-[16/10] overflow-hidden bg-ink">
                 <img src={POSTERS[i % POSTERS.length]} alt={title} className="h-full w-full object-cover" />
-                <div className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-gold bg-ink/85">
+                <div className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-ink/90">
                   <BrandLogo index={i} />
                 </div>
               </div>
-              <div className="border-t border-line p-4">
-                <h3 className="font-medium text-ink">{title}</h3>
+              <div className="border-t border-black/15 p-4">
+                <h3 className="font-semibold text-ink">{title}</h3>
                 <p className="text-xs text-mute">{subtitle}</p>
               </div>
             </article>
           ))}
         </div>
-        <div className="mt-6 flex flex-col justify-between gap-4 border border-gold/50 bg-stone p-6 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col justify-between gap-4 border border-black/15 bg-light p-6 sm:flex-row sm:items-center">
           <div>
-            <h3 className="text-lg font-medium text-ink">{t.brands.moreTitle}</h3>
+            <h3 className="text-lg font-semibold text-ink">{t.brands.moreTitle}</h3>
             <p className="mt-1 text-sm text-mute">{t.brands.moreBody}</p>
           </div>
           <a href="#partner" onClick={e => { e.preventDefault(); goTo('partner') }} className="btn btn-crimson shrink-0">
@@ -134,9 +134,9 @@ export default function Work() {
   }
 
   return (
-    <div ref={stageRef} style={{ color: 'var(--ivory)' }} className="relative h-[480dvh] text-ivory">
-      <div className="brand-stage sticky top-0 h-[100dvh] w-full overflow-hidden">
-        {/* Background Scrolling Architectural Brand Posters feathered seamlessly into global shader */}
+    <div ref={stageRef} className="relative h-[480dvh] bg-ink text-white">
+      <div className="brand-stage sticky top-0 h-[100dvh] w-full overflow-hidden bg-ink">
+        {/* Background Scrolling Architectural Brand Posters feathered into pure black */}
         <div
           aria-hidden="true"
           className="brand-poster-mask pointer-events-none absolute inset-0 z-0 overflow-hidden"
@@ -158,12 +158,12 @@ export default function Work() {
                 <img
                   src={POSTERS[i % POSTERS.length]}
                   alt={title}
-                  className="h-full w-full object-cover brightness-110 contrast-125 saturate-0 opacity-80"
+                  className="h-full w-full object-cover brightness-110 contrast-125 saturate-0 opacity-75"
                 />
                 <div
                   aria-hidden="true"
                   style={{
-                    background: 'radial-gradient(circle at bottom, rgba(198, 164, 119, 0.85), rgba(64, 20, 23, 0.85) 55%)',
+                    background: 'radial-gradient(circle at bottom, rgba(191, 27, 44, 0.72), rgba(0, 0, 0, 0.92) 58%)',
                     transform: i % 2 === 1 ? 'scaleY(-1)' : undefined,
                   }}
                   className="absolute inset-0 mix-blend-darken"
@@ -177,11 +177,13 @@ export default function Work() {
         <div aria-hidden="true" className="brand-vignette-left" />
         <div aria-hidden="true" className="brand-vignette-right" />
 
-        {/* Top Header Label inside Showcase */}
-        <p style={{ color: '#ffffff' }} className="pointer-events-none absolute inset-x-0 top-20 z-20 text-center text-[2.2vmin] font-semibold uppercase tracking-[0.22em] text-white">
-          COREHUB <span style={{ color: 'var(--crimson)' }} className="text-crimson">ME</span>{' '}
-          <span style={{ color: 'var(--gold)' }} className="text-gold">· PORTFOLIO</span>
-        </p>
+        {/* Top Header Label inside Showcase (white label + red shape bar on black) */}
+        <div className="pointer-events-none absolute inset-x-0 top-20 z-20 flex flex-col items-center gap-2">
+          <span aria-hidden="true" className="red-bar" />
+          <p className="text-center text-[2vmin] font-semibold uppercase tracking-[0.22em] text-white">
+            COREHUB ME · PORTFOLIO
+          </p>
+        </div>
 
         {/* 3D Perspective Brand Logo & Title Ring */}
         <motion.div
@@ -212,10 +214,10 @@ export default function Work() {
           </ul>
         </motion.div>
 
-        {/* Bottom Caption + Partner CTA Strip */}
-        <div className="absolute inset-x-0 bottom-4 z-20 flex flex-col items-center gap-2 px-4 text-center">
-          <p className="text-[1.6vmin] uppercase tracking-[0.16em] text-paper">
-            {t.brands.moreTitle} — <a href="#partner" onClick={e => { e.preventDefault(); goTo('partner') }} style={{ color: 'var(--gold)' }} className="font-semibold text-gold underline underline-offset-4 hover:text-ivory">{t.brands.moreCta}</a>
+        {/* Bottom Caption + Partner CTA Strip (white & light grey links on black) */}
+        <div className="absolute inset-x-0 bottom-5 z-20 flex flex-col items-center gap-2 px-4 text-center">
+          <p className="text-[1.6vmin] font-semibold uppercase tracking-[0.16em] text-light">
+            {t.brands.moreTitle} — <a href="#partner" onClick={e => { e.preventDefault(); goTo('partner') }} className="font-semibold text-white underline underline-offset-4 hover:text-light">{t.brands.moreCta}</a>
           </p>
         </div>
       </div>

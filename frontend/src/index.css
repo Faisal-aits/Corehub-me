@@ -1,26 +1,64 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-:root { --ink:#100D0D; --burgundy:#401417; --gold:#C6A477; --ivory:#F5F1EB; --paper:#B8B1AD; --crimson:#E50914; }
+:root {
+  --black: #000000;
+  --white: #FFFFFF;
+  --red: #BF1B2C;
+  --grey: #5A5A5A;
+  --light: #F3F3F3;
+}
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-body { @apply font-sans antialiased; background-color: var(--ink); color: var(--ivory); margin: 0; }
-html[lang="ar"] body { font-family: 'Cairo', system-ui, sans-serif; }
-h1,h2,h3,h4 { @apply font-display tracking-tight; }
-html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4 { font-family: 'Cairo', system-ui, sans-serif; letter-spacing: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  font-weight: 400;
+  background-color: var(--white);
+  color: var(--black);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+html[lang="ar"] body {
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  font-weight: 400;
+}
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4 {
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+html[lang="ar"] .btn,
+html[lang="ar"] label,
+html[lang="ar"] .font-semibold {
+  font-weight: 600;
+}
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1340px] px-4 md:px-6; }
-  .btn { @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold border transition-colors duration-200; border-color: var(--ink); }
-  .btn-dark { background-color: var(--ink); color: var(--ivory); border-color: var(--ink); }
-  .btn-dark:hover { background-color: var(--burgundy); border-color: var(--gold); color: var(--ivory); }
-  .btn-crimson { background-color: var(--crimson); color: var(--ivory); border-color: var(--crimson); }
-  .btn-crimson:hover { background-color: var(--burgundy); border-color: var(--gold); color: var(--ivory); }
-  .btn-gold { background-color: var(--gold); color: var(--ink); border-color: var(--gold); }
-  .btn-gold:hover { background-color: var(--burgundy); border-color: var(--gold); color: var(--ivory); }
-  .btn-line { background-color: transparent; color: var(--ink); border-color: var(--ink); }
-  .btn-line:hover { background-color: var(--ink); border-color: var(--gold); color: var(--ivory); }
-  .ph { @apply bg-stone border border-line flex items-center justify-center text-center text-xs font-semibold text-mute p-4; }
-  .service-row:hover .service-title { color: var(--crimson); }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold border transition-colors duration-200;
+    border-color: var(--black);
+  }
+  .btn-dark { background-color: var(--black); color: var(--white); border-color: var(--black); }
+  .btn-dark:hover { background-color: var(--red); border-color: var(--red); color: var(--white); }
+  .btn-crimson { background-color: var(--red); color: var(--white); border-color: var(--red); }
+  .btn-crimson:hover { background-color: #9e1523; border-color: #9e1523; color: var(--white); }
+  .btn-line { background-color: transparent; color: var(--black); border-color: var(--black); }
+  .btn-line:hover { background-color: var(--black); border-color: var(--black); color: var(--white); }
+  .btn-line-light { background-color: transparent; color: var(--white); border-color: rgba(255, 255, 255, 0.45); }
+  .btn-line-light:hover { background-color: var(--white); border-color: var(--white); color: var(--black); }
+  .red-bar { @apply inline-block h-[2px] w-7 shrink-0; background-color: var(--red); }
+  .ph {
+    @apply border border-black/15 flex items-center justify-center text-center text-xs font-semibold p-4;
+    background-color: var(--light);
+    color: var(--grey);
+  }
+  .service-row:hover .service-title { color: var(--red); }
   .brand-stage * { box-sizing: border-box; transform-style: preserve-3d; }
   .brand-poster-mask {
     -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 50%, #000 32%, transparent 94%);
@@ -53,5 +91,17 @@ html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4 {
     -webkit-text-stroke: 0.2vmin #ffffff;
   }
 }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@layer utilities {
+  .bg-ink { background-color: var(--black); }
+  .text-ink { color: var(--black); }
+  .border-ink { border-color: var(--black); }
+  .bg-light { background-color: var(--light); }
+  .text-light { color: var(--light); }
+  .text-mute { color: var(--grey); }
+  .bg-crimson { background-color: var(--red); }
+  .text-crimson { color: var(--red); }
+  .border-crimson { border-color: var(--red); }
+  .stroke-crimson { stroke: var(--red); }
+}
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
